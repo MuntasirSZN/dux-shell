@@ -51,15 +51,6 @@ function includeTarget(line, filterType) {
     return "";
 }
 
-function includesFile(text, filename) {
-    if (!filename)
-        return false;
-    return liveLines(text).some(line => {
-        const target = includeTarget(line);
-        return target === filename || target.endsWith("/" + filename);
-    });
-}
-
 const FACE_MODULES = ["howdy", "pam_sentinel", "pam_face", "pam_gaze", "libbiopass_pam"];
 
 function authModuleEnabled(text, moduleName) {

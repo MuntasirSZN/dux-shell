@@ -33,14 +33,6 @@ test("moduleEnabled finds modules on live lines only", () => {
     assert.equal(pam.moduleEnabled(fedora, ""), false, "empty module name");
 });
 
-test("includesFile counts include, substack and @include lines", () => {
-    assert.equal(pam.includesFile(arch, "system-login"), true, "include in the Arch stack");
-    assert.equal(pam.includesFile(fedora, "system-auth"), true, "substack in the Fedora stack");
-    assert.equal(pam.includesFile(debian, "common-auth-pc"), true, "@include in the Debian stack");
-    assert.equal(pam.includesFile(greetdCommented, "system-auth"), false, "commented include line");
-    assert.equal(pam.includesFile("auth required pam_login_access.so", "login"), false, "filename inside a module name on a non-include line");
-});
-
 test("stackHasModule reaches included stacks only through live include lines", () => {
     assert.equal(pam.stackHasModule(greetd, [["system-auth", fedora]], "pam_fprintd"), true, "greetd includes system-auth which carries pam_fprintd");
     assert.equal(pam.stackHasModule(greetd, [["system-auth", ""], ["common-auth", debian]], "pam_u2f"), false, "greetd does not include common-auth");
@@ -60,6 +52,7 @@ test("stackHasModule follows includes transitively and avoids cycles", () => {
     const cycleB = "auth include a\n";
     assert.equal(pam.stackHasModule(cycleA, [["a", cycleA], ["b", cycleB]], "pam_howdy"), false, "cyclic includes terminate");
     assert.equal(pam.stackHasModule(login, [["login", systemAuth], ["system-local-login", ""]], "pam_howdy"), false, "include target matches whole filename only");
+    assert.equal(pam.faceModuleDetected("auth sufficient pam_python.so /lib/security/howdy/pam.py\n", []), true, "howdy 2.x pam_python line");
 });
 
 test("stackHasModule follows auth includes and auth lines only", () => {
