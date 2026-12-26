@@ -60,7 +60,7 @@ function includesFile(text, filename) {
     });
 }
 
-const FACE_MODULES = ["pam_howdy", "pam_sentinel", "pam_face", "pam_gaze", "libbiopass_pam"];
+const FACE_MODULES = ["howdy", "pam_sentinel", "pam_face", "pam_gaze", "libbiopass_pam"];
 
 function authModuleEnabled(text, moduleName) {
     if (!moduleName)
