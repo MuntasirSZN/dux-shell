@@ -911,7 +911,7 @@ Item {
 
                     anchors.left: lockIconContainer.right
                     anchors.leftMargin: root.minimal ? 0 : Theme.spacingM
-                    anchors.right: (revealButton.visible ? revealButton.left : (virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (enterButton.visible ? enterButton.left : (loadingSpinner.visible ? loadingSpinner.left : parent.right)))))
+                    anchors.right: (revealButton.visible ? revealButton.left : (virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (loadingSpinner.visible ? loadingSpinner.left : (enterButton.visible ? enterButton.left : parent.right)))))
                     anchors.rightMargin: Theme.spacingXXS
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !root.dots && !root.ring
@@ -978,7 +978,7 @@ Item {
 
                     anchors.left: lockIconContainer.right
                     anchors.leftMargin: root.minimal ? 0 : Theme.spacingM
-                    anchors.right: (revealButton.visible ? revealButton.left : (virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (enterButton.visible ? enterButton.left : (loadingSpinner.visible ? loadingSpinner.left : parent.right)))))
+                    anchors.right: (revealButton.visible ? revealButton.left : (virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (loadingSpinner.visible ? loadingSpinner.left : (enterButton.visible ? enterButton.left : parent.right)))))
                     anchors.rightMargin: Theme.spacingXXS
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
@@ -1070,7 +1070,7 @@ Item {
                     focusPolicy: Qt.NoFocus
                     Accessible.name: parent.showPassword ? I18n.tr("Hide password") : I18n.tr("Show password")
 
-                    anchors.right: virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (enterButton.visible ? enterButton.left : (loadingSpinner.visible ? loadingSpinner.left : parent.right)))
+                    anchors.right: virtualKeyboardButton.visible ? virtualKeyboardButton.left : (securityKeyButton.visible ? securityKeyButton.left : (loadingSpinner.visible ? loadingSpinner.left : (enterButton.visible ? enterButton.left : parent.right)))
                     anchors.rightMargin: 0
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: parent.showPassword ? "visibility_off" : "visibility"
@@ -1085,7 +1085,7 @@ Item {
 
                     focusPolicy: Qt.NoFocus
 
-                    anchors.right: enterButton.visible ? enterButton.left : (loadingSpinner.visible ? loadingSpinner.left : parent.right)
+                    anchors.right: loadingSpinner.visible ? loadingSpinner.left : (enterButton.visible ? enterButton.left : parent.right)
                     anchors.rightMargin: 0
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: "passkey"
@@ -1109,7 +1109,7 @@ Item {
                     KeyNavigation.backtab: passwordField
                     Accessible.name: I18n.tr("On-screen keyboard")
 
-                    anchors.right: securityKeyButton.visible ? securityKeyButton.left : (enterButton.visible ? enterButton.left : (loadingSpinner.visible ? loadingSpinner.left : parent.right))
+                    anchors.right: securityKeyButton.visible ? securityKeyButton.left : (loadingSpinner.visible ? loadingSpinner.left : (enterButton.visible ? enterButton.left : parent.right))
                     anchors.rightMargin: securityKeyButton.visible || enterButton.visible ? 0 : Theme.spacingS
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: "keyboard"
