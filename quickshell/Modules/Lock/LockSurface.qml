@@ -22,7 +22,15 @@ FocusScope {
 
     HoverHandler {
         enabled: root.pam.awaitingActivityRetry || root.pam.faceAuthDetected || root.pam.faceServiceAvailable
+        // Qt re-sends hover on repaints, so a resting pointer also lands here
         onPointChanged: {
+            const pos = point.scenePosition;
+            const last = root.lastPointerPos;
+            if (pos.x === last.x && pos.y === last.y)
+                return;
+            root.lastPointerPos = pos;
+            if (isNaN(last.x))
+                return;
             root.pam.retryFprintOnActivity();
             root.pam.tryActivityAuth();
         }
