@@ -20,6 +20,8 @@ FocusScope {
     signal passwordChanged(string newPassword)
     signal unlockRequested
 
+    property point lastPointerPos: Qt.point(NaN, NaN)
+
     HoverHandler {
         enabled: root.pam.awaitingActivityRetry || root.pam.faceAuthDetected || root.pam.faceServiceAvailable
         // Qt re-sends hover on repaints, so a resting pointer also lands here
